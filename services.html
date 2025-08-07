@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - LaundryHub</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 240px;
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s;
+        }
+        
+        .logo {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        
+        .logo h2 {
+            font-size: 1.3rem;
+        }
+        
+        .nav-menu {
+            margin-top: 20px;
+            flex-grow: 1;
+        }
+        
+        .nav-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #ccc;
+        }
+        
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .nav-item.active {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .user-profile {
+            padding: 15px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #3498db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .user-info {
+            flex-grow: 1;
+        }
+        
+        .user-name {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .user-role {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .header {
+            background-color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            z-index: 10;
+        }
+        
+        .search-bar {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .search-bar input {
+            padding: 8px 15px 8px 35px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            min-width: 250px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        
+        .search-bar input:focus {
+            border-color: #3498db;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 10px;
+            color: #999;
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .notification-icon {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Content Area */
+        .content-area {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: #f5f7fa;
+        }
+        
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .page-header {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .page-title {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .page-subtitle {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border: 1px solid #e9ecef;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-image {
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            position: relative;
+        }
+        
+        .service-image.wash-fold {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .service-image.dry-clean {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .service-image.express {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .service-image.premium {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        .service-image.bedding {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        .service-image.alterations {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+        
+        .service-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .service-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .service-features li {
+            padding: 5px 0;
+            font-size: 0.9rem;
+            color: #555;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .service-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .service-pricing {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .price-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        
+        .price-main {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #3498db;
+        }
+        
+        .price-sub {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .service-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            text-decoration: none;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-secondary {
+            background-color: #f8f9fa;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e9ecef;
+        }
+        
+        .promo-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .promo-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .promo-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .promo-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .promo-subtitle {
+            font-size: 1rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .promo-btn {
+            background-color: white;
+            color: #3498db;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        
+        .promo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .faq-section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .faq-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        
+        .faq-question {
+            font-weight: 500;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-question:hover {
+            color: #3498db;
+        }
+        
+        .faq-answer {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            display: none;
+        }
+        
+        .faq-answer.active {
+            display: block;
+        }
+        
+        .faq-toggle {
+            font-size: 1.2rem;
+            color: #3498db;
+            transition: transform 0.3s;
+        }
+        
+        .faq-toggle.active {
+            transform: rotate(180deg);
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-actions {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .search-bar input {
+                min-width: 100%;
+            }
+            
+            .service-content {
+                padding: 20px;
+            }
+            
+            .promo-banner {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="logo">
+            <h2>LaundryHub</h2>
+        </div>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-item">
+                <div class="nav-icon">📊</div>
+                <div>Dashboard</div>
+            </a>
+            <a href="orders.html" class="nav-item">
+                <div class="nav-icon">🧺</div>
+                <div>My Orders</div>
+            </a>
+            <a href="schedule.html" class="nav-item">
+                <div class="nav-icon">📅</div>
+                <div>Schedule Pickup</div>
+            </a>
+            <a href="services.html" class="nav-item active">
+                <div class="nav-icon">🔧</div>
+                <div>Services</div>
+            </a>
+            <a href="payments.html" class="nav-item">
+                <div class="nav-icon">💳</div>
+                <div>Payments</div>
+            </a>
+            <a href="addresses.html" class="nav-item">
+                <div class="nav-icon">🏠</div>
+                <div>My Addresses</div>
+            </a>
+            <a href="settings.html" class="nav-item">
+                <div class="nav-icon">⚙️</div>
+                <div>Settings</div>
+            </a>
+        </nav>
+        
+        <div class="user-profile">
+            <div class="user-avatar">JS</div>
+            <div class="user-info">
+                <div class="user-name">John Smith</div>
+                <div class="user-role">Gold Member</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <div class="header">
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Search services...">
+            </div>
+            <div class="user-actions">
+                <div class="notification-icon">
+                    <span>🔔</span>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div>👤</div>
+            </div>
+        </div>
+        
+        <div class="content-area">
+            <div class="dashboard-container">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1 class="page-title">Our Services</h1>
+                    <p class="page-subtitle">Professional laundry services tailored to your needs</p>
+                </div>
+                
+                <!-- Promo Banner -->
+                <div class="promo-banner">
+                    <div class="promo-content">
+                        <h2 class="promo-title">New Customer Special!</h2>
+                        <p class="promo-subtitle">Get 20% off your first order with code WELCOME20</p>
+                        <a href="schedule.html" class="promo-btn">Schedule Now</a>
+                    </div>
+                </div>
+                
+                <!-- Services Grid -->
+                <div class="services-grid">
+                    <!-- Wash & Fold -->
+                    <div class="service-card">
+                        <div class="service-image wash-fold">
+                            <span>🧺</span>
+                            <span class="service-badge">Most Popular</span>
+                        </div>
+                        <div class="service-content">
+                            <h3 class="service-title">Wash & Fold</h3>
+                            <p class="service-description">
+                                Our most popular service! We wash, dry, and fold your clothes with care using premium detergents and fabric softeners.
+                            </p>
+                            <ul class="service-features">
+                                <li>Eco-friendly detergents</li>
+                                <li>Sorted by color and fabric</li>
+                                <li>Neatly folded and packaged</li>
+                                <li>24-48 hour turnaround</li>
+                            </ul>
+                            <div class="service-pricing">
+                                <div class="price-info">
+                                    <div class="price-main">$2.50/lb</div>
+                                    <div class="price-sub">Min. 10 lbs</div>
+                                </div>
+                            </div>
+                            <div class="service-actions">
+                                <a href="schedule.html" class="btn btn-primary">Book Now</a>
+                                <button class="btn btn-secondary">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dry Cleaning -->
+                    <div class="service-card">
+                        <div class="service-image dry-clean">
+                            <span>👔</span>
+                            <span class="service-badge">Professional</span>
+                        </div>
+                        <div class="service-content">
+                            <h3 class="service-title">Dry Cleaning</h3>
+                            <p class="service-description">
+                                Professional dry cleaning for your delicate fabrics, business attire, and special occasion wear.
+                            </p>
+                            <ul class="service-features">
+                                <li>Expert stain removal</li>
+                                <li>Pressed and hung professionally</li>
+                                <li>Delicate fabric care</li>
+                                <li>3-5 day turnaround</li>
+                            </ul>
+                            <div class="service-pricing">
+                                <div class="price-info">
+                                    <div class="price-main">From $8.00</div>
+                                    <div class="price-sub">Per item</div>
+                                </div>
+                            </div>
+                            <div class="service-actions">
+                                <a href="schedule.html" class="btn btn-primary">Book Now</a>
+                                <button class="btn btn-secondary">View Pricing</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Express Wash -->
+                    <div class="service-card">
+                        <div class="service-image express">
+                            <span>⚡</span>
+                            <span class="service-badge">Same Day</span>
+                        </div>
+                        <div class="service-content">
+                            <h3 class="service-title">Express Wash</h3>
+                            <p class="service-description">
+                                Need your laundry done quickly? Our express service gets your clothes cleaned and ready within 6 hours.
+                            </p>
+                            <ul class="service-features">
+                                <li>6-hour turnaround</li>
+                                <li>Same-day pickup available</li>
+                                <li>Priority processing</li>
+                                <li>Perfect for emergencies</li>
+                            </ul>
+                            <div class="service-pricing">
+                                <div class="price-info">
+                                    <div class="price-main">$3.50/lb</div>
+                                    <div class="price-sub">Min. 5 lbs</div>
+                                </div>
+                            </div>
+                            <div class="service-actions">
+                                <a href="schedule.html" class="btn btn-primary">Book Now</a>
+                                <button class="btn btn-secondary">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Premium Care -->
+                    <div class="service-card">
+                        <div class="service-image premium">
+                            <span>⭐</span>
+                            <span class="service-badge">Luxury</span>
+                        </div>
+                        <div class="service-content">
+                            <h3 class="service-title">Premium Care</h3>
+                            <p class="service-description">
+                                Luxury treatment for your finest garments with hand-finishing and premium packaging.
+                            </p>
+                            <ul class="service-features">
+                                <li>Hand-finished details</li>
+                                <li>Premium packaging</li>
+                                <li>Luxury fabric care</li>
+                                <li>White-glove service</li>
+                            </ul>
+                            <div class="service-pricing">
+                                <div class="price-info">
+                                    <div class="price-main">$4.00/lb</div>
+                                    <div class="price-sub">Min. 5 lbs</div>
+                                </div>
+                            </div>
+                            <div class="service-actions">
+                                <a href="schedule.html" class="btn btn-primary">Book Now</a>
+                                <button class="btn btn-secondary">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Bedding & Linens -->
+                    <div class="service-card">
+                        <div class="service-image bedding">
+                            <span>🛏️</span>
+                            <span class="service-badge">Household</span>
+                        </div>
+                        <div class="service-content">
+                            <h3 class="service-title">Bedding & Linens</h3>
+                            <p class="service-description">
+                                Specialized care for your comforters, sheets, pillowcases, and other household linens.
+                            </p>
+                            <ul class="service-features">
+                                <li>Comforter cleaning</li>
+                                <li>Sheet set service</li>
+                                <li>Curtain cleaning</li>
+                                <li>Sanitized and fresh</li>
+                            </ul>
+                            <div class="service-pricing">
+                                <div class="price-info">
+                                    <div class="price-main">$25.00</div>
+                                    <div class="price-sub">Per set</div>
+                                </div>
+                            </div>
+                            <div class="service-actions">
+                                <a href="schedule.html" class="btn btn-primary">Book Now</a>
+                                <button class="btn btn-secondary">Learn More</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Alterations -->
+                    <div class="service-card">
+                        <div class="service-image alterations">
+                            <span>✂️</span>
+                            <span class="service-badge">Custom</span>
+                        </div>
+                        <div class="service-content">
+                            <h3 class="service-title">Alterations</h3>
+                            <p class="service-description">
+                                Professional alterations to ensure your clothes fit perfectly. From hemming to major adjustments.
+                            </p>
+                            <ul class="service-features">
+                                <li>Hemming and shortening</li>
+                                <li>Taking in and letting out</li>
+                                <li>Zipper replacement</li>
+                                <li>Custom fitting</li>
+                            </ul>
+                            <div class="service-pricing">
+                                <div class="price-info">
+                                    <div class="price-main">From $15.00</div>
+                                    <div class="price-sub">Per alteration</div>
+                                </div>
+                            </div>
+                            <div class="service-actions">
+                                <a href="schedule.html" class="btn btn-primary">Book Now</a>
+                                <button class="btn btn-secondary">Get Quote</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ Section -->
+                <div class="faq-section">
+                    <h2 class="faq-title">Frequently Asked Questions</h2>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>How does pickup and delivery work?</span>
+                            <span class="faq-toggle">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            We offer convenient pickup and delivery service. Simply schedule a pickup time, and our driver will collect your laundry from your doorstep. We'll return your clean clothes to the same location within our standard turnaround time.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What detergents do you use?</span>
+                            <span class="faq-toggle">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            We use high-quality, eco-friendly detergents that are gentle on fabrics and safe for sensitive skin. We also offer fragrance-free options and can accommodate special detergent requests.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Do you handle stains?</span>
+                            <span class="faq-toggle">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            Yes! We have expert stain removal techniques for most common stains. For an additional $3 per load, we'll provide specialized stain treatment. Please point out any stains when scheduling your pickup.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What's your cancellation policy?</span>
+                            <span class="faq-toggle">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            You can cancel or reschedule your pickup up to 2 hours before your scheduled time slot with no charge. Cancellations made less than 2 hours in advance may incur a small fee.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Do you offer any guarantees?</span>
+                            <span class="faq-toggle">▼</span>
+                        </div>
+                        <div class="faq-answer">
+                            Absolutely! We stand behind our work with a 100% satisfaction guarantee. If you're not completely satisfied with our service, we'll make it right or provide a full refund.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // FAQ toggle functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                const toggle = this.querySelector('.faq-toggle');
+                
+                // Close all other FAQ items
+                document.querySelectorAll('.faq-answer').forEach(a => {
+                    if (a !== answer) {
+                        a.classList.remove('active');
+                    }
+                });
+                
+                document.querySelectorAll('.faq-toggle').forEach(t => {
+                    if (t !== toggle) {
+                        t.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                answer.classList.toggle('active');
+                toggle.classList.toggle('active');
+            });
+        });
+        
+        // Service card interactions
+        document.querySelectorAll('.btn-secondary').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const card = this.closest('.service-card');
+                const serviceName = card.querySelector('.service-title').textContent;
+                
+                if (this.textContent.includes('Learn More')) {
+                    alert(`Learn more about ${serviceName} service!`);
+                } else if (this.textContent.includes('View Pricing')) {
+                    alert(`Detailed pricing for ${serviceName}`);
+                } else if (this.textContent.includes('Get Quote')) {
+                    alert(`Get a custom quote for ${serviceName}`);
+                }
+            });
+        });
+        
+        // Simulate notification click
+        document.querySelector('.notification-icon').addEventListener('click', function() {
+            alert('You have 3 new notifications');
+        });
+    </script>
+</body>
+</html>

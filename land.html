@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Laundry Service</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #e0f7fa, #80deea);
+      color: #333;
+    }
+
+    header {
+      background-color: #00796b;
+      padding: 20px;
+      text-align: center;
+      color: white;
+    }
+
+    nav {
+      background-color: #004d40;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 15px 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      margin-bottom: 20px;
+      color: #00695c;
+    }
+
+    .hero p {
+      font-size: 18px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .about {
+      background-color: #ffffff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .about h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #00796b;
+    }
+
+    .about p {
+      max-width: 600px;
+      margin: auto;
+      font-size: 16px;
+      color: #444;
+    }
+
+    footer {
+      background-color: #004d40;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Welcome to Freshfold Laundry</h1>
+    <p>Your trusted online laundry and dry-cleaning partner</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="user_login.html">User Login</a>
+    <a href="admin_login.html">Admin Login</a>
+  </nav>
+
+  <section class="hero">
+    <h1>Clean Clothes. Happy Life.</h1>
+    <p>Schedule pickups, track orders, and enjoy doorstep delivery with Freshfold!</p>
+  </section>
+
+  <section class="about" id="about">
+    <h2>About Us</h2>
+    <p>
+      Freshfold is a modern laundry service offering convenient, fast, and eco-friendly washing
+      and dry-cleaning. Whether you're a student, professional, or household — we’ve got your laundry covered.
+    </p>
+  </section>
+
+  <footer>
+    &copy; 2025 Freshfold Laundry. All rights reserved.
+  </footer>
+
+</body>
+</html>
